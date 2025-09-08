@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>J Joshva | Interactive 3D Portfolio</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #1e1e2f, #0f1626);
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  /* 3D Classic Text */
+  .title-3d {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: #fff;
+    position: relative;
+    user-select: none;
+    cursor: default;
+    text-transform: uppercase;
+
+    /* Layered shadows for 3D effect */
+    text-shadow:
+      1px 1px 0 #a85e00,
+      2px 2px 0 #965000,
+      3px 3px 0 #7c4400,
+      4px 4px 8px rgba(0,0,0,0.6);
+    transition: color 0.3s ease;
+  }
+  .title-3d:hover {
+    color: #ffc85c;
+    text-shadow:
+      1px 1px 0 #ffb300,
+      2px 2px 0 #ff9f00,
+      3px 3px 0 #ff8500,
+      4px 4px 10px rgba(255,168,0,0.8);
+  }
+
+  /* Subtitle with typing animation */
+  .subtitle {
+    font-family: 'Courier New', monospace;
+    font-size: 1.3rem;
+    margin-top: 15px;
+    color: #f5e8c7;
+    border-right: 2px solid #f5e8c7;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 22ch;
+    animation: typing 3.5s steps(22) forwards, blink 0.75s step-end infinite;
+    user-select: none;
+  }
+
+  @keyframes typing {
+    from { max-width: 0; }
+    to { max-width: 22ch; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* Info text */
+  .info {
+    margin-top: 40px;
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #dcd6b8;
+    text-align: center;
+  }
+
+  /* Contact form styling */
+  form {
+    margin-top: 50px;
+    background: #252839;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(255, 184, 40, 0.3);
+    max-width: 450px;
+    width: 100%;
+  }
+
+  form input,
+  form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    background: #393e56;
+    color: #eee;
+    transition: background 0.3s;
+    resize: vertical;
+  }
+  form input:focus,
+  form textarea:focus {
+    background: #504f4f;
+    outline: none;
+  }
+
+  form button {
+    background: #ffb800;
+    color: #2f2100;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  form button:hover {
+    background: #d99500;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    font-size: 0.9rem;
+    color: #aaa;
+    user-select: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .title-3d {
+      font-size: 2.3rem;
+    }
+
+    .info {
+      font-size: 1rem;
+      max-width: 90vw;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="title-3d">J Joshva</h1>
+  <div class="subtitle">BCA Student | Web Developer</div>
+</header>
+
+<section class="info">
+  <p>Hi, I am <strong>J Joshva</strong>, currently studying <em>BCA</em> at DLR Arts and Science College, affiliated to Thiruvallur University.</p>
+  <p>I specialize in creating interactive and visually stunning web experiences using HTML, CSS, and JavaScript.</p>
+</section>
+
+<section>
+  <form id="contactForm" aria-label="Contact form">
+    <input type="text" placeholder="Your Name" required aria-required="true" />
+    <input type="email" placeholder="Your Email" required aria-required="true" />
+    <textarea rows="5" placeholder="Your Message" required aria-required="true"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 J Joshva. All rights reserved.
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    // Simple form validation could go here (HTML5 handles most)
+    alert("🙏 Thanks for reaching out, I'll get back to you soon!");
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
